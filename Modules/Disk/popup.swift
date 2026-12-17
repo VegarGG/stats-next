@@ -68,6 +68,8 @@ internal class Popup: PopupWrapper {
     private let settingsSection = PreferencesSection(title: localizedString("Drives"))
     private var lastList: [String] = []
     private var smartValues: [String: smart_t] = [:]
+    private var externalSamples: [ExternalSSD] = []
+    private weak var externalSection: ExternalSSDSection?
     
     public init(_ module: ModuleType) {
         super.init(module, frame: NSRect(x: 0, y: 0, width: Constants.Popup.width, height: 0))
@@ -91,6 +93,10 @@ internal class Popup: PopupWrapper {
     public override func loadContent() {
         self.addSection(self.initDashboard())
         self.addSection(self.initChart())
+        let external = ExternalSSDSection(popup: true)
+        self.addSection(external)
+        self.externalSection = external
+        external.update(self.externalSamples)
         self.addSection(self.initDetails())
         self.addSection(self.initDisks())
         self.addSection(self.initProcesses())
@@ -366,6 +372,17 @@ internal class Popup: PopupWrapper {
             if let view = views.first(where: { $0.uuid == drive.uuid }) {
                 view.updateStats(stats: drive.activity)
             }
+        }
+    }
+    
+    internal func externalCallback(_ samples: [ExternalSSD]) {
+        self.externalSamples = samples.compactMap { sample in
+            var visible = sample
+            visible.volumes = sample.volumes.filter { Store.shared.bool(key: "Disk_\($0.key)_popup", defaultValue: true) }
+            return visible.volumes.isEmpty ? nil : visible
+        }
+        if self.externalSection?.update(self.externalSamples) == true {
+            self.resizeToFitContent()
         }
     }
     

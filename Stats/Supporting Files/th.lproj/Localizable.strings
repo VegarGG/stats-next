@@ -384,6 +384,9 @@
 "Reliability degraded" = "ความน่าเชื่อถือลดลง"; // gemma4:31b-it-qat
 "Read-only mode" = "โหมดอ่านอย่างเดียว"; // gemma4:31b-it-qat
 "Backup failed" = "การสำรองข้อมูลล้มเหลว"; // gemma4:31b-it-qat
+"External SSDs" = "SSD ภายนอก";
+"Lifetime" = "ยอดสะสม";
+"USB-C port power" = "กำลังไฟที่ Mac จ่ายผ่านพอร์ต USB-C นี้";
 "All disks" = "ดิสก์ทั้งหมด"; // qwen3.8:27b
 "Disk details" = "รายละเอียดดิสก์"; // qwen3.8:27b
 "Main color" = "สีหลัก"; // qwen3.8:27b

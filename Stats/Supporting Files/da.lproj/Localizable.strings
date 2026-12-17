@@ -384,6 +384,9 @@
 "Reliability degraded" = "Nedsat pålidelighed"; // gemma4:31b-it-qat
 "Read-only mode" = "Skrivebeskyttet tilstand"; // gemma4:31b-it-qat
 "Backup failed" = "Backup mislykkedes"; // gemma4:31b-it-qat
+"External SSDs" = "Eksterne SSD'er";
+"Lifetime" = "I alt";
+"USB-C port power" = "Effekt leveret af Mac via USB-C-porten";
 "All disks" = "Alle diske"; // qwen3.8:27b
 "Disk details" = "Diskdetaljer"; // qwen3.8:27b
 "Main color" = "Hovedfarve"; // qwen3.8:27b

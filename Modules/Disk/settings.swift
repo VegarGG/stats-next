@@ -18,6 +18,7 @@ You can use a combination of any of the variables.
 <h3>Examples:</h3>
 <ul>
 <li>$capacity.free/$capacity.total</li>
+<li>↓ $ssd.read ↑ $ssd.write · $ssd.temperature · USB-C $ssd.power</li>
 <li>Free: $capacity.free ($percentage.used)</li>
 <li>Used: $capacity.used ($percentage.used)</li>
 </ul>
@@ -28,6 +29,15 @@ You can use a combination of any of the variables.
 <li><b>$capacity.total</b>: <small>Total space of active drive.</small></li>
 <li><b>$percentage.free</b>: <small>Free space (percentage) of active drive.</small></li>
 <li><b>$percentage.used</b>: <small>Used space (percentage) of active drive.</small></li>
+</ul>
+<h3>External SSDs</h3>
+<p>Choose a volume under Disk to show. The following values cover its physical SSD. A dash indicates an unavailable reading.</p>
+<ul>
+<li><b>$ssd.read</b> and <b>$ssd.write</b> show live transfer speeds.</li>
+<li><b>$ssd.capacity</b> shows the whole device capacity.</li>
+<li><b>$ssd.temperature</b> shows the SMART temperature.</li>
+<li><b>$ssd.lifetimeRead</b> and <b>$ssd.lifetimeWrite</b> show SMART lifetime transfers.</li>
+<li><b>$ssd.power</b> shows USB-C port power from the Mac, including other devices on that port and excluding any separate power supply.</li>
 </ul>
 """
 
@@ -52,8 +62,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
     
     private var selectedDisk: String
     private var button: NSPopUpButton?
-    
-    private var list: [String] = []
+    private var diskNames: [String] = []
     
     private let textWidgetHelpPanel: HelpHUD = HelpHUD(textWidgetHelp)
     
@@ -105,6 +114,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
             items: [],
             selected: ""
         )
+        self.updateDiskMenu()
         self.addArrangedSubview(PreferencesSection([
             PreferencesRow(localizedString("Disk to show"), component: self.button!),
             PreferencesRow(localizedString("Show removable disks"), component: self.switchView(
@@ -113,7 +123,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
             ))
         ]))
         
-        if widgets.contains(where: { $0 == .speed }) {
+        if widgets.contains(.speed) || widgets.contains(.text) {
             self.addArrangedSubview(PreferencesSection([
                 PreferencesRow(localizedString("Base"), component: self.selectView(
                     action: #selector(self.toggleBase),
@@ -156,18 +166,18 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
     
     internal func setList(_ list: Disks) {
         DispatchQueue.main.async(execute: {
-            let disks = list.map{ $0.mediaName }
-            if self.button?.itemTitles.count != disks.count {
-                self.button?.removeAllItems()
-            }
-            if disks != self.button?.itemTitles {
-                self.button?.addItems(withTitles: disks)
-                self.list = disks
-                if !self.selectedDisk.isEmpty {
-                    self.button?.selectItem(withTitle: self.selectedDisk)
-                }
-            }
+            self.diskNames = list.map { $0.mediaName }
+            self.updateDiskMenu()
         })
+    }
+    
+    private func updateDiskMenu() {
+        guard let button = self.button, self.diskNames != button.itemTitles else { return }
+        button.removeAllItems()
+        button.addItems(withTitles: self.diskNames)
+        if self.diskNames.contains(self.selectedDisk) {
+            button.selectItem(withTitle: self.selectedDisk)
+        }
     }
     
     private func inputField(id: String, value: String, placeholder: String) -> NSView {

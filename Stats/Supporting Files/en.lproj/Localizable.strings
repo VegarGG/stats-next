@@ -384,6 +384,9 @@
 "Reliability degraded" = "Reliability degraded";
 "Read-only mode" = "Read-only mode";
 "Backup failed" = "Backup failed";
+"External SSDs" = "External SSDs";
+"Lifetime" = "Lifetime";
+"USB-C port power" = "Power supplied by the Mac through this USB-C port";
 "All disks" = "All disks";
 "Disk details" = "Disk details";
 "Main color" = "Main color";

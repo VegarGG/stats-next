@@ -384,6 +384,9 @@
 "Reliability degraded" = "قابلیت اطمینان کاهش یافته"; // gemma4:31b-it-qat
 "Read-only mode" = "حالت فقط خواندنی"; // gemma4:31b-it-qat
 "Backup failed" = "پشتیبان‌گیری ناموفق بود"; // gemma4:31b-it-qat
+"External SSDs" = "حافظه‌های SSD خارجی";
+"Lifetime" = "مجموع";
+"USB-C port power" = "توان تأمین‌شده توسط مک از طریق این درگاه USB-C";
 "All disks" = "همه دیسک‌ها"; // qwen3.8:27b
 "Disk details" = "جزئیات دیسک"; // qwen3.8:27b
 "Main color" = "رنگ اصلی"; // qwen3.8:27b

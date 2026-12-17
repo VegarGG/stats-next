@@ -384,6 +384,9 @@
 "Reliability degraded" = "நம்பகத்தன்மை குறைந்தது";
 "Read-only mode" = "வாசிப்பு மட்டும் முறை";
 "Backup failed" = "காப்புப்பிரதி தோல்வி";
+"External SSDs" = "வெளிப்புற SSDகள்";
+"Lifetime" = "மொத்தம்";
+"USB-C port power" = "இந்த USB-C போர்ட் வழியாக Mac வழங்கும் மின்திறன்";
 "All disks" = "அனைத்து வட்டுகள்"; // qwen3.8:27b
 "Disk details" = "டிஸ்க் விவரங்கள்"; // qwen3.8:27b
 "Main color" = "முதன்மை வண்ணம்"; // qwen3.8:27b

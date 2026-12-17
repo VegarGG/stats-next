@@ -384,6 +384,9 @@
 "Reliability degraded" = "Keandalan menurun"; // gemma4:31b-it-qat
 "Read-only mode" = "Mode hanya baca"; // gemma4:31b-it-qat
 "Backup failed" = "Pencadangan gagal"; // gemma4:31b-it-qat
+"External SSDs" = "SSD eksternal";
+"Lifetime" = "Total";
+"USB-C port power" = "Daya yang dipasok Mac melalui port USB-C ini";
 "All disks" = "Semua disk"; // qwen3.8:27b
 "Disk details" = "Detail disk"; // qwen3.8:27b
 "Main color" = "Warna utama"; // qwen3.8:27b

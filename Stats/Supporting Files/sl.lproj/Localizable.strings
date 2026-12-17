@@ -384,6 +384,9 @@
 "Reliability degraded" = "Zmanjšana zanesljivost"; // gemma4:31b-it-qat
 "Read-only mode" = "Način samo za branje"; // gemma4:31b-it-qat
 "Backup failed" = "Varnostno kopiranje ni uspelo"; // gemma4:31b-it-qat
+"External SSDs" = "Zunanji SSD-ji";
+"Lifetime" = "Skupaj";
+"USB-C port power" = "Moč, ki jo Mac dovaja prek teh vrat USB-C";
 "All disks" = "Vsi diski"; // qwen3.8:27b
 "Disk details" = "Podrobnosti diska"; // qwen3.8:27b
 "Main color" = "Glavna barva"; // qwen3.8:27b

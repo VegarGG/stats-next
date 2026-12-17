@@ -606,8 +606,9 @@ public class SystemKit {
                     }
                     
                     if let contentType = disk["Content"] as? String, contentType == "Apple_APFS_Container" || contentType == "Apple_CoreStorage" {
+                        // An external container can block diskutil in open(2) during app startup.
                         if let deviceIdentifier = disk["DeviceIdentifier"] as? String,
-                           let infoOutput = process(path: "/usr/sbin/diskutil", arguments: ["info", "-plist", deviceIdentifier]),
+                           let infoOutput = process(path: "/usr/sbin/diskutil", arguments: ["info", "-plist", deviceIdentifier], timeout: 2),
                            let infoData = infoOutput.data(using: .utf8),
                            let info = try PropertyListSerialization.propertyList(from: infoData, options: [], format: nil) as? [String: Any] {
                             if let isBootDisk = info["BootableVolume"] as? Bool, isBootDisk {

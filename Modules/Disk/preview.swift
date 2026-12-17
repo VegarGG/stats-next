@@ -16,6 +16,9 @@ internal class Preview: PreviewWrapper {
     private var latestProcesses: [Disk_process]?
     private var latestCapacity: Disks?
     private var latestSMART: Disks?
+    private var externalSamples: [ExternalSSD] = []
+    private weak var externalSection: ExternalSSDSection?
+    private weak var externalContainer: PreferencesSection?
     private var latestActivity: drive?
     private let chartHistory = NetworkChartData(capacity: 600)
     
@@ -93,6 +96,13 @@ internal class Preview: PreviewWrapper {
         self.loadColors()
         
         self.addArrangedSubview(PreferencesSection([self.usageView()]))
+        
+        let external = ExternalSSDSection(popup: false)
+        let container = PreferencesSection(title: localizedString("External SSDs"), [external])
+        self.addArrangedSubview(container)
+        self.externalContainer = container
+        self.externalSection = external
+        self.externalCallback(self.externalSamples)
         
         let disks = NSGridView(frame: .zero)
         disks.rowSpacing = Constants.Settings.margin
@@ -504,6 +514,12 @@ internal class Preview: PreviewWrapper {
         }
     }
     
+    internal func externalCallback(_ samples: [ExternalSSD]) {
+        self.externalSamples = samples
+        self.externalContainer?.isHidden = samples.isEmpty
+        self.externalSection?.update(samples)
+    }
+    
     internal func smartCallback(_ value: Disks) {
         DispatchQueue.main.async(execute: {
             self.latestSMART = value
@@ -514,7 +530,18 @@ internal class Preview: PreviewWrapper {
     
     private func renderSMART(_ value: Disks) {
         guard (self.window?.isVisible ?? false) || !self.initializedSMART else { return }
-        guard let update = value.first(where: { $0.uuid == self.main?.id }) ?? value.first(where: { $0.root }), let smart = update.smart else { return }
+        let update = value.first(where: { $0.uuid == self.main?.id }) ?? value.first(where: { $0.root })
+        guard let smart = update?.smart else {
+            [
+                self.smartTotalReadValueField, self.smartTotalWrittenValueField, self.temperatureValueField, self.healthValueField, self.powerCyclesValueField,
+                self.powerOnHoursValueField, self.criticalWarningValueField, self.availableSpareValueField, self.unsafeShutdownsValueField, self.mediaErrorsValueField
+            ].forEach {
+                $0?.stringValue = localizedString("Unavailable")
+                $0?.textColor = .textColor
+                $0?.toolTip = nil
+            }
+            return
+        }
         
         self.smartTotalReadValueField?.toolTip = "\(smart.totalRead / (512 * 1000))"
         self.smartTotalWrittenValueField?.toolTip = "\(smart.totalWritten / (512 * 1000))"

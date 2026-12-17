@@ -384,6 +384,9 @@
 "Reliability degraded" = "Зниження надійності";
 "Read-only mode" = "Режим лише для читання";
 "Backup failed" = "Не вдалося створити резервну копію";
+"External SSDs" = "Зовнішні SSD";
+"Lifetime" = "За весь час";
+"USB-C port power" = "Потужність, яку Mac подає через цей порт USB-C";
 "All disks" = "Усі диски"; // qwen3.8:27b
 "Disk details" = "Деталі диска"; // qwen3.8:27b
 "Main color" = "Основний колір"; // qwen3.8:27b

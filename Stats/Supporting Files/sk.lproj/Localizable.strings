@@ -384,6 +384,9 @@
 "Reliability degraded" = "Znížená spolehlivosť"; // gemma4:31b-it-qat
 "Read-only mode" = "Režim iba na čítanie"; // gemma4:31b-it-qat
 "Backup failed" = "Zálohovanie zlyhalo"; // gemma4:31b-it-qat
+"External SSDs" = "Externé SSD";
+"Lifetime" = "Celkom";
+"USB-C port power" = "Výkon dodávaný Macom cez tento port USB-C";
 "All disks" = "Všetky disky"; // qwen3.8:27b
 "Disk details" = "Podrobnosti disku"; // qwen3.8:27b
 "Main color" = "Hlavná farba"; // qwen3.8:27b

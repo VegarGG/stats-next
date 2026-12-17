@@ -82,4 +82,53 @@ class DiskTests: XCTestCase {
         XCTAssertEqual(decoded.uuid, "volume")
         XCTAssertEqual(decoded.BSDName, "disk10s1")
     }
+    
+    func testPortPowerUsesLiveCurrentAndVoltageFromOnePort() throws {
+        let sensors = ["D2JV": 5.2, "D2JI": 0.625, "D2Ji": 3000, "D1JI": 1]
+        let power = try XCTUnwrap(ExternalSSD.PortPower(port: 2) { sensors[$0] })
+        XCTAssertEqual(power.watts, 3.25, accuracy: 0.001)
+        XCTAssertNil(ExternalSSD.PortPower(port: 1) { sensors[$0] })
+        XCTAssertNil(ExternalSSD.PortPower(port: 5) { _ in 5.0 })
+        for value in [-1, 3000, Double.nan, Double.infinity] {
+            XCTAssertNil(ExternalSSD.PortPower(port: 2) { $0 == "D2JV" ? 5.2 : value })
+        }
+    }
+    
+    func testExternalReadingsMatchAttachmentsAndDoNotPersist() throws {
+        let activity = Disks()
+        let health = Disks()
+        let device = ExternalSSD.Device(id: 42, model: "NVMe", bsdName: "disk4", capacity: 750_000_000_000, port: nil)
+        activity.externalSSDs[42] = ExternalSSD(device: device, read: 1024, write: 0, power: nil, volumes: ["a": "A", "b": "B"])
+        health.smartByDriver[41] = smart_t(temperature: 67, totalRead: 9000)
+        let fresh = try XCTUnwrap(activity.externalReadings(smart: health).first)
+        XCTAssertNil(fresh.smart)
+        XCTAssertEqual(fresh.formatted(.temperature), "—")
+        XCTAssertEqual(fresh.formatted(.power), "—")
+        XCTAssertEqual(fresh.formatted(.lifetimeRead), "—")
+        
+        health.smartByDriver[42] = smart_t(temperature: 43, totalRead: 5000, totalWritten: 7000)
+        let readings = activity.externalReadings(smart: health)
+        XCTAssertEqual(readings.count, 1)
+        XCTAssertEqual(readings.first?.volumes.count, 2)
+        XCTAssertEqual(readings.first?.read, 1024)
+        XCTAssertEqual(readings.first?.smart?.temperature, 43)
+        XCTAssertEqual(readings.first?.smart?.totalWritten, 7000)
+        XCTAssertNil(activity.externalReadings(smart: nil).first?.smart)
+        for source in [activity, health] {
+            let decoded = try JSONDecoder().decode(Disks.self, from: JSONEncoder().encode(source))
+            XCTAssertTrue(decoded.externalSSDs.isEmpty)
+            XCTAssertTrue(decoded.smartByDriver.isEmpty)
+        }
+    }
+    
+    func testExternalTextSeparatesVolumeAndDeviceValues() {
+        let volume = drive(uuid: "a", size: 100_000_000_000, free: 25_000_000_000)
+        let device = ExternalSSD.Device(id: 42, model: "NVMe", bsdName: "disk4", capacity: 750_000_000_000, port: 2)
+        let power = ExternalSSD.PortPower(port: 2) { $0 == "D2JV" ? 5.2 : 0.625 }
+        let ssd = ExternalSSD(device: device, read: 2_000_000, write: nil, power: power)
+        let template = "$capacity.total $percentage.free $ssd.capacity $ssd.power $ssd.write"
+        XCTAssertEqual(volume.renderText(template, ssd: ssd), "100.0 GB 25% 750.0 GB 3.25 W —")
+        XCTAssertEqual(volume.renderText(template, ssd: nil), "100.0 GB 25% — — —")
+        XCTAssertEqual(volume.renderText("$ssd.read $unknown", ssd: ssd), "\(ssd.formatted(.read)) $unknown")
+    }
 }

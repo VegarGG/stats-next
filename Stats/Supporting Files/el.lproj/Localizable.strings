@@ -384,6 +384,9 @@
 "Reliability degraded" = "Μειωμένη αξιοπιστία"; // gemma4:31b-it-qat
 "Read-only mode" = "Λειτουργία μόνο για ανάγνωση"; // gemma4:31b-it-qat
 "Backup failed" = "Αποτυχία αντιγράφου ασφαλείας"; // gemma4:31b-it-qat
+"External SSDs" = "Εξωτερικοί SSD";
+"Lifetime" = "Σύνολο";
+"USB-C port power" = "Ισχύς που παρέχει το Mac μέσω της θύρας USB-C";
 "All disks" = "Όλοι οι δίσκοι"; // qwen3.8:27b
 "Disk details" = "Λεπτομέρειες δίσκου"; // qwen3.8:27b
 "Main color" = "Κύριο χρώμα"; // qwen3.8:27b

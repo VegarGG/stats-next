@@ -384,6 +384,9 @@
 "Reliability degraded" = "विश्वसनीयता घटी हुई"; // gemma4:31b-it-qat
 "Read-only mode" = "केवल पढ़ने योग्य मोड"; // gemma4:31b-it-qat
 "Backup failed" = "बैकअप विफल रहा"; // gemma4:31b-it-qat
+"External SSDs" = "बाहरी SSD";
+"Lifetime" = "कुल";
+"USB-C port power" = "इस USB-C पोर्ट से Mac द्वारा दी गई पावर";
 "All disks" = "सभी डिस्क"; // qwen3.8:27b
 "Disk details" = "डिस्क विवरण"; // qwen3.8:27b
 "Main color" = "मुख्य रंग"; // qwen3.8:27b

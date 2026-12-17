@@ -384,6 +384,9 @@
 "Reliability degraded" = "אמינות פגועה"; // gemma4:31b-it-qat
 "Read-only mode" = "מצב קריאה בלבד"; // gemma4:31b-it-qat
 "Backup failed" = "הגיבוי נכשל"; // gemma4:31b-it-qat
+"External SSDs" = "כונני SSD חיצוניים";
+"Lifetime" = "מצטבר";
+"USB-C port power" = "ההספק שמספק ה-Mac דרך יציאת USB-C זו";
 "All disks" = "כל הכוננים"; // qwen3.8:27b
 "Disk details" = "פרטי דיסק"; // qwen3.8:27b
 "Main color" = "צבע ראשי"; // qwen3.8:27b

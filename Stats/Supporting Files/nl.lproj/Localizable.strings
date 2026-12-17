@@ -384,6 +384,9 @@
 "Reliability degraded" = "Betrouwbaarheid verslechterd"; // gemma4:31b-it-qat
 "Read-only mode" = "Alleen-lezenmodus"; // gemma4:31b-it-qat
 "Backup failed" = "Back-up mislukt"; // gemma4:31b-it-qat
+"External SSDs" = "Externe SSD’s";
+"Lifetime" = "Totaal";
+"USB-C port power" = "Vermogen geleverd door de Mac via deze USB-C-poort";
 "All disks" = "Alle schijven"; // qwen3.8:27b
 "Disk details" = "Schijfdetails"; // qwen3.8:27b
 "Main color" = "Hoofdkleur"; // qwen3.8:27b
