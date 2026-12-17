@@ -384,6 +384,9 @@
 "Reliability degraded" = "Güvenilirlik azaldı"; // gemma4:31b-it-qat
 "Read-only mode" = "Salt okunur mod"; // gemma4:31b-it-qat
 "Backup failed" = "Yedekleme başarısız oldu"; // gemma4:31b-it-qat
+"External SSDs" = "Harici SSD’ler";
+"Lifetime" = "Toplam";
+"USB-C port power" = "Mac’in bu USB-C bağlantı noktasından sağladığı güç";
 "All disks" = "Tüm diskler"; // qwen3.8:27b
 "Disk details" = "Disk detayları"; // qwen3.8:27b
 "Main color" = "Ana renk"; // qwen3.8:27b

@@ -384,6 +384,9 @@
 "Reliability degraded" = "可靠性降低"; // gemma4:31b-it-qat
 "Read-only mode" = "只读模式"; // gemma4:31b-it-qat
 "Backup failed" = "备份失败"; // gemma4:31b-it-qat
+"External SSDs" = "外置固态硬盘";
+"Lifetime" = "累计";
+"USB-C port power" = "Mac 通过此 USB-C 端口提供的功率";
 "All disks" = "所有磁盘"; // qwen3.8:27b
 "Disk details" = "磁盘详情"; // qwen3.8:27b
 "Main color" = "主色"; // qwen3.8:27b

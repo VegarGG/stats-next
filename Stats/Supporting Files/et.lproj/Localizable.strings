@@ -384,6 +384,9 @@
 "Reliability degraded" = "Töökindlus halvenenud"; // gemma4:31b-it-qat
 "Read-only mode" = "Ainult lugemise režiim"; // gemma4:31b-it-qat
 "Backup failed" = "Varundamine ei õnnestunud"; // gemma4:31b-it-qat
+"External SSDs" = "Välised SSD-d";
+"Lifetime" = "Kokku";
+"USB-C port power" = "Maci antav võimsus selle USB-C-pordi kaudu";
 "All disks" = "Kõik kettad"; // qwen3.8:27b
 "Disk details" = "Ketta üksikasjad"; // qwen3.8:27b
 "Main color" = "Peamine värv"; // qwen3.8:27b

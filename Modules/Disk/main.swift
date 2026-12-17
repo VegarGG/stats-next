@@ -90,6 +90,10 @@ public struct drive: Codable {
 
 public class Disks: Codable, RemoteType {
     private var queue: DispatchQueue = DispatchQueue(label: "eu.exelban.Stats.Disk.SynchronizedArray")
+    // Per-attachment samples are only meaningful for the current IOKit session.
+    var externalSSDs: [UInt64: ExternalSSD] = [:]
+    var smartByDriver: [UInt64: smart_t] = [:]
+    
     private var _array: [drive] = []
     public var array: [drive] {
         get { self.queue.sync { self._array } }
@@ -160,10 +164,6 @@ public class Disks: Codable, RemoteType {
         self.array[idx].free = newValue
     }
     
-    func updateSMARTData(_ idx: Int, smart: smart_t?) {
-        self.array[idx].smart = smart
-    }
-    
     public func remote() -> String? {
         let arr = self.array.filter({ !$0.removable })
         var string = "\(arr.count)"
@@ -217,6 +217,9 @@ public class Disk: Module {
     private var activityReader: ActivityReader?
     private var processReader: ProcessReader?
     private var smartReader: SMARTReader?
+    
+    private var externalSamples: [ExternalSSD] = []
+    private var lastExternalIDs: Set<UInt64>?
     
     private var selectedDisk: String {
         Store.shared.string(key: "\(ModuleType.disk.stringValue)_disk", defaultValue: "")
@@ -275,6 +278,7 @@ public class Disk: Module {
         self.settingsView.callback = { [weak self] in
             DispatchQueue.global(qos: .background).async {
                 self?.capacityReader?.read()
+                self?.activityReader?.read()
                 self?.smartReader?.read()
             }
         }
@@ -303,6 +307,7 @@ public class Disk: Module {
         DispatchQueue.main.async(execute: {
             self.popupView.capacityCallback(value, mainDiskID: mainDisk?.uuid)
             self.previewView.capacityCallback(value)
+            self.updateTextWidget()
         })
         self.settingsView.setList(value)
         
@@ -325,41 +330,6 @@ public class Disk: Module {
                 widget.setValue([
                     ColorValue(d.percentage, color: self.mainColor)
                 ])
-            case let widget as TextWidget:
-                var text = "\(self.textValue)"
-                let pairs = TextWidget.parseText(text)
-                pairs.forEach { pair in
-                    var replacement: String? = nil
-                    
-                    switch pair.key {
-                    case "$capacity":
-                        switch pair.value {
-                        case "total": replacement = DiskSize(d.size).getReadableMemory()
-                        case "used": replacement = DiskSize(d.size - d.free).getReadableMemory()
-                        case "free": replacement = DiskSize(d.free).getReadableMemory()
-                        default: return
-                        }
-                    case "$percentage":
-                        var percentage: Int
-                        if d.size == 0 {
-                            percentage = 0
-                        } else {
-                            switch pair.value {
-                            case "used": percentage = Int((Double(d.size - d.free) / Double(d.size)) * 100)
-                            case "free": percentage = Int((Double(d.free) / Double(d.size)) * 100)
-                            default: return
-                            }
-                        }
-                        replacement = "\(percentage < 0 ? 0 : percentage)%"
-                    default: return
-                    }
-                    
-                    if let replacement {
-                        let key = pair.value.isEmpty ? pair.key : "\(pair.key).\(pair.value)"
-                        text = text.replacingOccurrences(of: key, with: replacement)
-                    }
-                }
-                widget.setValue(text)
             default: break
             }
         }
@@ -372,9 +342,19 @@ public class Disk: Module {
     private func activityCallback(_ value: Disks) {
         guard self.enabled else { return }
         
-        DispatchQueue.main.async(execute: {
+        DispatchQueue.main.async(execute: { [weak self] in
+            guard let self else { return }
             self.popupView.activityCallback(value)
             self.previewView.activityCallback(value)
+            self.updateExternalSSDs()
+            let ids = Set(value.externalSSDs.keys)
+            if let previous = self.lastExternalIDs, ids != previous {
+                DispatchQueue.global(qos: .background).async { [weak self] in
+                    self?.capacityReader?.read()
+                    self?.smartReader?.read()
+                }
+            }
+            self.lastExternalIDs = ids
         })
         
         let selectedDisk = self.selectedDisk
@@ -403,7 +383,50 @@ public class Disk: Module {
         
         DispatchQueue.main.async(execute: {
             self.popupView.smartCallback(value)
+            self.updateExternalSSDs()
         })
         self.previewView.smartCallback(value)
+    }
+    
+    // Reader callbacks arrive on independent queues. Join only the latest snapshots on the main queue.
+    private func updateExternalSSDs() {
+        self.externalSamples = self.activityReader?.value?.externalReadings(smart: self.smartReader?.value) ?? []
+        self.popupView.externalCallback(self.externalSamples)
+        self.previewView.externalCallback(self.externalSamples)
+        self.updateTextWidget()
+    }
+    
+    private func updateTextWidget() {
+        guard let widget = self.menuBar.widgets.first(where: { $0.isActive && $0.item is TextWidget })?.item as? TextWidget,
+              let capacity = self.capacityReader?.value else { return }
+        
+        let selected = self.selectedDisk
+        guard let disk = capacity.first(where: { $0.mediaName == selected }) ?? capacity.first(where: { $0.root }) else { return }
+        let ssd = self.externalSamples.first { $0.volumes[disk.uuid] != nil }
+        widget.setValue(disk.renderText(self.textValue, ssd: ssd))
+    }
+}
+
+extension drive {
+    func renderText(_ template: String, ssd: ExternalSSD?) -> String {
+        var text = template
+        for pair in TextWidget.parseText(text) {
+            let key = "\(pair.key).\(pair.value)"
+            let replacement: String
+            switch key {
+            case "$capacity.total": replacement = DiskSize(self.size).getReadableMemory()
+            case "$capacity.used": replacement = DiskSize(self.size - self.free).getReadableMemory()
+            case "$capacity.free": replacement = DiskSize(self.free).getReadableMemory()
+            case "$percentage.used", "$percentage.free":
+                let bytes = pair.value == "used" ? self.size - self.free : self.free
+                let percent = self.size == 0 ? 0 : Int(Double(bytes) / Double(self.size) * 100)
+                replacement = "\(max(0, percent))%"
+            default:
+                guard pair.key == "$ssd", let field = ExternalSSD.Field(rawValue: pair.value) else { continue }
+                replacement = ssd?.formatted(field) ?? "—"
+            }
+            text = text.replacingOccurrences(of: key, with: replacement)
+        }
+        return text
     }
 }

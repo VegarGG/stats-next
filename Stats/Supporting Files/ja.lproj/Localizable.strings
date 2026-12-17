@@ -384,6 +384,9 @@
 "Reliability degraded" = "信頼性の低下"; // gemma4:31b-it-qat
 "Read-only mode" = "読み取り専用モード"; // gemma4:31b-it-qat
 "Backup failed" = "バックアップに失敗しました"; // gemma4:31b-it-qat
+"External SSDs" = "外付けSSD";
+"Lifetime" = "累計";
+"USB-C port power" = "Mac がこの USB-C ポートから供給する電力";
 "All disks" = "すべてのディスク"; // qwen3.8:27b
 "Disk details" = "ディスク詳細"; // qwen3.8:27b
 "Main color" = "メインカラー"; // qwen3.8:27b

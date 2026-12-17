@@ -384,6 +384,9 @@
 "Reliability degraded" = "Fiabilitate degradată"; // gemma4:31b-it-qat
 "Read-only mode" = "Mod doar pentru citire"; // gemma4:31b-it-qat
 "Backup failed" = "Copierea de rezervă a eșuat"; // gemma4:31b-it-qat
+"External SSDs" = "SSD-uri externe";
+"Lifetime" = "În total";
+"USB-C port power" = "Putere furnizată de Mac prin acest port USB-C";
 "All disks" = "Toate discurile"; // qwen3.8:27b
 "Disk details" = "Detalii disc"; // qwen3.8:27b
 "Main color" = "Culoare principală"; // qwen3.8:27b

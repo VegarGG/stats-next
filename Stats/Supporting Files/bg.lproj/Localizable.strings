@@ -384,6 +384,9 @@
 "Reliability degraded" = "Намалена надеждност"; // gemma4:31b-it-qat
 "Read-only mode" = "Режим само за четене"; // gemma4:31b-it-qat
 "Backup failed" = "Резервното копиране се провали"; // gemma4:31b-it-qat
+"External SSDs" = "Външни SSD";
+"Lifetime" = "Общо";
+"USB-C port power" = "Захранване от Mac през USB-C порта";
 "All disks" = "Всички дискове"; // qwen3.8:27b
 "Disk details" = "Детайли за диска"; // qwen3.8:27b
 "Main color" = "Основен цвят"; // qwen3.8:27b

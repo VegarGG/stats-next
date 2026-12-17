@@ -384,6 +384,9 @@
 "Reliability degraded" = "Fiabilidade degradada"; // gemma4:31b-it-qat
 "Read-only mode" = "Modo apenas leitura"; // gemma4:31b-it-qat
 "Backup failed" = "Falha na cópia de segurança"; // gemma4:31b-it-qat
+"External SSDs" = "SSD externos";
+"Lifetime" = "Acumulado";
+"USB-C port power" = "Potência fornecida pelo Mac através desta porta USB-C";
 "All disks" = "Todos os discos"; // qwen3.8:27b
 "Disk details" = "Detalhes do disco"; // qwen3.8:27b
 "Main color" = "Cor principal"; // qwen3.8:27b

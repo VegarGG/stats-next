@@ -384,6 +384,9 @@
 "Reliability degraded" = "Luotettavuus heikentynyt"; // gemma4:31b-it-qat
 "Read-only mode" = "Vain luku -tila"; // gemma4:31b-it-qat
 "Backup failed" = "Varmuuskopiointi epäonnistui"; // gemma4:31b-it-qat
+"External SSDs" = "Ulkoiset SSD-levyt";
+"Lifetime" = "Yhteensä";
+"USB-C port power" = "Macin tämän USB-C-portin kautta syöttämä teho";
 "All disks" = "Kaikki levyt"; // qwen3.8:27b
 "Disk details" = "Levytiedot"; // qwen3.8:27b
 "Main color" = "Pääväri"; // qwen3.8:27b

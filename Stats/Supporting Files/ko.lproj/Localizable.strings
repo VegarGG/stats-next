@@ -384,6 +384,9 @@
 "Reliability degraded" = "신뢰성 저하"; // gemma4:31b-it-qat
 "Read-only mode" = "읽기 전용 모드"; // gemma4:31b-it-qat
 "Backup failed" = "백업 실패"; // gemma4:31b-it-qat
+"External SSDs" = "외장 SSD";
+"Lifetime" = "누적";
+"USB-C port power" = "Mac이 이 USB-C 포트를 통해 공급하는 전력";
 "All disks" = "모든 디스크"; // qwen3.8:27b
 "Disk details" = "디스크 세부 정보"; // qwen3.8:27b
 "Main color" = "주 색상"; // qwen3.8:27b

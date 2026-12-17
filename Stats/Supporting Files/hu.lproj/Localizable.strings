@@ -384,6 +384,9 @@
 "Reliability degraded" = "Romlott megbízhatóság"; // gemma4:31b-it-qat
 "Read-only mode" = "Csak olvasható mód"; // gemma4:31b-it-qat
 "Backup failed" = "A biztonsági mentés nem sikerült"; // gemma4:31b-it-qat
+"External SSDs" = "Külső SSD-k";
+"Lifetime" = "Összesen";
+"USB-C port power" = "A Mac által ezen az USB-C-porton leadott teljesítmény";
 "All disks" = "Minden lemez"; // qwen3.8:27b
 "Disk details" = "Lemez részletek"; // qwen3.8:27b
 "Main color" = "Fő szín"; // qwen3.8:27b

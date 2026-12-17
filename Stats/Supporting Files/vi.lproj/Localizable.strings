@@ -384,6 +384,9 @@
 "Reliability degraded" = "Độ tin cậy suy giảm"; // gemma4:31b-it-qat
 "Read-only mode" = "Chế độ chỉ đọc"; // gemma4:31b-it-qat
 "Backup failed" = "Sao lưu thất bại"; // gemma4:31b-it-qat
+"External SSDs" = "SSD ngoài";
+"Lifetime" = "Tổng cộng";
+"USB-C port power" = "Công suất máy Mac cấp qua cổng USB-C này";
 "All disks" = "Tất cả ổ đĩa"; // qwen3.8:27b
 "Disk details" = "Chi tiết ổ đĩa"; // qwen3.8:27b
 "Main color" = "Màu chính"; // qwen3.8:27b

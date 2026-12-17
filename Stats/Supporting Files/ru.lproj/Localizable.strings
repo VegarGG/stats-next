@@ -384,6 +384,9 @@
 "Reliability degraded" = "Надёжность снижена";
 "Read-only mode" = "Режим только для чтения";
 "Backup failed" = "Ошибка резервного копирования";
+"External SSDs" = "Внешние SSD";
+"Lifetime" = "За всё время";
+"USB-C port power" = "Мощность, подаваемая Mac через этот порт USB-C";
 "All disks" = "Все диски"; // qwen3.8:27b
 "Disk details" = "Сведения о диске"; // qwen3.8:27b
 "Main color" = "Основной цвет"; // qwen3.8:27b

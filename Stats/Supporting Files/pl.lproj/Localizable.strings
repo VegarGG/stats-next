@@ -384,6 +384,9 @@
 "Reliability degraded" = "Obniżona niezawodność";
 "Read-only mode" = "Tryb tylko do odczytu";
 "Backup failed" = "Kopia zapasowa nie powiodła się";
+"External SSDs" = "Zewnętrzne dyski SSD";
+"Lifetime" = "Łącznie";
+"USB-C port power" = "Moc dostarczana przez Maca przez ten port USB-C";
 "All disks" = "Wszystkie dyski";
 "Disk details" = "Szczegóły dysku";
 "Main color" = "Główny kolor";

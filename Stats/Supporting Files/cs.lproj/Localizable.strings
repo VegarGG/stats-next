@@ -384,6 +384,9 @@
 "Reliability degraded" = "Snížená spolehlivost"; // gemma4:31b-it-qat
 "Read-only mode" = "Režim pouze pro čtení"; // gemma4:31b-it-qat
 "Backup failed" = "Zálohování selhalo"; // gemma4:31b-it-qat
+"External SSDs" = "Externí SSD";
+"Lifetime" = "Celkem";
+"USB-C port power" = "Výkon dodávaný Macem přes port USB-C";
 "All disks" = "Všechny disky"; // qwen3.8:27b
 "Disk details" = "Podrobnosti disku"; // qwen3.8:27b
 "Main color" = "Hlavní barva"; // qwen3.8:27b
